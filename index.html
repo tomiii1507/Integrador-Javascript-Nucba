@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGadgets - Tienda de Tecnología</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>TechGadgets</h1>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="mainNav">
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#products">Productos</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                    <li>
+                        <button class="cart-btn" id="cartButton">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- el carrito de compras -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-container">
+            <div class="cart-header">
+                <h2>Tu Carrito</h2>
+                <button class="close-cart" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Los productos del carrito se renderizarán acá con js -->
+                <p class="empty-cart-message">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-footros">
+                <p class="cart-total">Total: $<span id="cartTotal">0</span></p>
+                <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>La mejor tecnología al mejor precio</h2>
+                <p>Descubre nuestros productos exclusivos y las últimas novedades en gadgets tecnológicos</p>
+                <a href="#products" class="btn">Ver productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección about us -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>TechGadgets nació en 2020 con la misión de traer las últimas innovaciones tecnológicas a nuestros clientes a precios accesibles.</p>
+                    <p>Nuestro equipo está compuesto por apasionados de la tecnología que prueban y seleccionan cuidadosamente cada producto que ofrecemos.</p>
+                    <p>Creemos en la calidad, la innovación y el servicio al cliente como pilares fundamentales de nuestro negocio.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555421689-3f034debb7a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Equipo TechGadgets">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- sección de productos -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            
+            <!-- filtros de categoría -->
+            <div class="categoria-filtros">
+                <button class="filtros-btn active" data-categoria="todos">Todos</button>
+                <button class="filtros-btn" data-categoria="celulares">Celulares</button>
+                <button class="filtros-btn" data-categoria="computadoras">Computadoras</button>
+                <button class="filtros-btn" data-categoria="accesorios">Accesorios</button>
+            </div>
+            
+            <!-- Contenedor de productos -->
+            <div class="producto-grid" id="productsGrid">
+                <!-- Los productos los renderizo acá con js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- sección de contacto -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Información de contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Tecnológica 1234, Buenos Aires</p>
+                    <p><i class="fas fa-phone"></i> +54 11 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@techgadgets.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 9:00 - 18:00</p>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono (opcional)</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn">Enviar Mensaje</button>
+                    
+                    <div class="success-message" id="successMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer-->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechGadgets</h3>
+                    <p>Tu tienda de confianza para los mejores productos tecnológicos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#hero">Inicio</a></li>
+                        <li><a href="#about">Nosotros</a></li>
+                        <li><a href="#products">Productos</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Tecnológica 1234, Buenos Aires</p>
+                    <p><i class="fas fa-phone"></i> +54 11 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@techgadgets.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechGadgets. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="/script.js"></script>
+</body>
+</html>
