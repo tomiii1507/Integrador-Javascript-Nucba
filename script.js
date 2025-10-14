@@ -150,12 +150,7 @@ existeEnCarrito.cantidad += 1;
   carrito.push({...producto, cantidad: 1})
 }
 
-
-
-
-
-
-
+Swal.fire('¡Agregado!', 'Producto añadido al carrito', 'success');
 
 guardarCarrito();
 renderizarCarrito();
@@ -208,11 +203,27 @@ const sumarTotal = () => {
 const botonEliminar = document.getElementById('remove-item');
 
 const eliminarDelCarrito = (id) => {
-carrito = carrito.filter (item => item.id !== id )
-guardarCarrito();
-renderizarCarrito();
-sumarTotal();
-actualizarContadorCarrito();
+abrirCarrito.classList.toggle('active')
+
+ Swal.fire({
+    title: '¿Desea eliminar este producto?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+    carrito = carrito.filter (item => item.id !== id )
+    guardarCarrito();
+    renderizarCarrito();
+    sumarTotal();
+    actualizarContadorCarrito();
+      Swal.fire('¡Eliminado!', 'Producto eliminado :)');
+    }
+  });
+  
 }
 
 //Modificar valor de suma o resta en carrito.
@@ -275,7 +286,7 @@ botonesFiltro.forEach(boton => {
     productoFiltrados = productos.filter (producto =>
       producto.categoria === categoriaSeleccionada);
       
-  }
+  }  
 //renderizacion de producto
   const renderizarProductos = (listaProductos) => {
   const contenedor = document.getElementById('productsGrid');
@@ -302,6 +313,83 @@ botonesFiltro.forEach(boton => {
   
 });
 
+//formulario
+
+const inicializarFormularioContacto = () => {
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', manejarEnvioFormulario); 
+};
+
+
+const manejarEnvioFormulario = (e) => {
+    e.preventDefault();
+    let isValid = true;
+
+    // validar nombre
+    const nameInput = document.getElementById('name');
+    if (!nameInput.value.trim()) {
+        document.getElementById('nameError').textContent = 'El nombre es obligatorio';
+        isValid = false;
+    }
+
+    // validar email
+    const emailInput = document.getElementById('email');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailInput.value.trim()) {
+        document.getElementById('emailError').textContent = 'El email es obligatorio';
+        isValid = false;
+    } else if (!emailRegex.test(emailInput.value)) {
+        document.getElementById('emailError').textContent = 'Ingresa un email válido';
+        isValid = false;
+    }
+
+    // validar mensaje
+    const messageInput = document.getElementById('message');
+    if (!messageInput.value.trim()) {
+        document.getElementById('messageError').textContent = 'El mensaje es obligatorio';
+        isValid = false;
+    }
+
+
+    if (isValid) {
+        Swal.fire({
+            icon: 'success',
+            title: '¡Mensaje enviado!',
+            text: 'Te contactaremos pronto',
+            confirmButtonColor: '#007bff'
+        });
+        e.target.reset(); 
+        
+
+        document.querySelectorAll('.error-message').forEach(el => {
+            el.textContent = '';
+        });
+    }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //Cargar al inicio todo.
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -310,5 +398,5 @@ document.addEventListener('DOMContentLoaded', () => {
   sumarTotal();
   renderizarProductos(productos);
   actualizarContadorCarrito();
+  inicializarFormularioContacto();
 });
-

@@ -5,7 +5,6 @@
     --dark-color: #1f2937;
     --light-color: #f9fafb;
     --gray-color: #6b7280;
-    --success-color: #10b981;
     --error-color: #ef4444;
 }
 
@@ -481,27 +480,20 @@ body {
 }
 
 .error-message {
-    color: var(--error-color);
-    font-size: 0.8rem;
-    margin-top: 5px;
-    display: none;
-}
-
-.success-message {
-    background-color: var(--success-color);
-    color: white;
-    padding: 15px;
-    border-radius: 5px;
-    margin-top: 20px;
-    text-align: center;
-    display: none;
+    color: var(--error-color) ;
+    font-size: 0.8rem ;
+    margin-top: 5px ;
+    display: block ;
+    visibility: visible ;
+    opacity: 1 ;
+    height: auto ;
 }
 
 /* Footer */
 .footer {
-    background-color: var(--dark-color);
-    color: black;
-    padding: 60px 0 20px;
+  background-color: #1a365d; 
+  color: #ffffff; 
+  padding: 20px;
 }
 
 .footer-content {
@@ -537,9 +529,10 @@ body {
 }
 
 .footer-section ul li a {
-    color: #706e6e;
+    color: #ffffff;
     text-decoration: none;
     transition: color 0.3s ease;
+    font-weight: bold;
 }
 
 .footer-section ul li a:hover {
@@ -552,8 +545,8 @@ body {
 }
 
 .social-icons a {
-    color: rgb(88, 87, 87);
-    background-color: rgba(54, 49, 49, 0.1);
+    color: #ffffff;
+    background-color: rgba(102, 102, 114, 0.267);
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -571,7 +564,6 @@ body {
 .footer-bottom {
     text-align: center;
     padding-top: 20px;
-    border-top: 1px solid rgba(219, 21, 21, 0.1);
     font-size: 0.9rem;
     color: #aaa;
 }

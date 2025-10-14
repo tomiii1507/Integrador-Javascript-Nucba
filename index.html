@@ -6,6 +6,7 @@
     <title>TechGadgets - Tienda de Tecnología</title>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     
@@ -49,7 +50,7 @@
                 <!-- Los productos del carrito se renderizarán acá con js -->
                 <p class="empty-cart-message">Tu carrito está vacío</p>
             </div>
-            <div class="cart-footros">
+            <div class="cart-footer">
                 <p class="cart-total">Total: $<span id="cartTotal">0</span></p>
                 <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
             </div>
@@ -118,7 +119,7 @@
                     <p><i class="fas fa-clock"></i> Lunes a Viernes: 9:00 - 18:00</p>
                 </div>
                 
-                <form class="contact-form" id="contactForm">
+                <form class="contact-form" id="contactForm" novalidate>
                     <div class="form-group">
                         <label for="name">Nombre</label>
                         <input type="text" id="name" name="name" required>
